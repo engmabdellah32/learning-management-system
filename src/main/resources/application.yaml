@@ -1,0 +1,27 @@
+spring:
+  flyway:
+    enabled: true
+    schemas: lms
+    default-schema: lms
+
+  security:
+    user:
+      name: root
+      password: root
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-expiration: 3600000      # 60 minutes in ms
+    refresh-token-expiration: 604800000  # 7 days in ms
